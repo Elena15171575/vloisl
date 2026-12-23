@@ -482,7 +482,7 @@
     <h2 class="section-title">Наши <span>услуги</span></h2>
     
     <div class="carousel-stage" id="carouselStage"> 
-        <button class="carousel-arrow-left" id="carouselPrev" aria-label="Листать влево">&#8592;</button>
+        <button class="carousel-arrow-left" id="carouselPrev" aria-label="Листать влево">&#8594;</button>
 
         <div class="carousel-track" id="carouselTrack">
             <!-- Слайд 1 -->
@@ -620,7 +620,7 @@ const prevBtn = document.getElementById('carouselPrev');
 if (prevBtn) {
     prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        currentRotation -= 72;
+        currentRotation += 72;
         dragRotation = currentRotation;
         track.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1)';
         track.style.transform = `rotateY(${currentRotation}deg)`;
