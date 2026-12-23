@@ -622,12 +622,11 @@
     }
 </script>
 <!-- КОНЕЦ ВТОРОЙ ЧАСТИ КОДА -->
-<!-- НАЧАЛО ОБНОВЛЕННОГО ПОЛНОЭКРАННОГО ВИДЕОБЛОКА С ВЫСОКИМ КАЧЕСТВОМ -->
+<!-- НАЧАЛО ОБНОВЛЕННОГО ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
 <style>
-    /* Полноэкранный контейнер Шоурила — фиксируем строго по размерам экрана */
     .video-section {
         position: relative;
-        width: 100vw;
+        width: 100%;
         height: 100vh;
         background-color: #000000;
         border-bottom: 2px solid var(--main-blue);
@@ -635,7 +634,6 @@
         box-sizing: border-box;
     }
 
-    /* Идеальный контейнер-кокон, удерживающий видео в границах экрана */
     .video-container {
         position: absolute;
         top: 0;
@@ -647,18 +645,16 @@
         justify-content: center;
     }
 
-    /* Настраиваем плеер так, чтобы он не улетал за границы больших мониторов */
     .video-player {
         width: 100%;
         height: 100%;
         max-width: 100%;
         max-height: 100%;
         border: none;
-        aspect-ratio: 16 / 9; /* Жестко держим кинотеатральный формат */
+        aspect-ratio: 16 / 9;
         box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
     }
 
-    /* Фиксированный заголовок поверх плеера */
     .video-section .section-title {
         position: absolute;
         top: 40px;
@@ -668,9 +664,9 @@
         margin-bottom: 0;
         text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);
         pointer-events: none;
+        width: 100%;
     }
 
-    /* Умная и плавная адаптация под мобильные телефоны */
     @media screen and (max-width: 768px) {
         .video-section {
             height: auto;
@@ -679,9 +675,6 @@
         .video-container {
             position: relative;
         }
-        .video-player {
-            aspect-ratio: 16 / 9;
-        }
         .video-section .section-title {
             top: 15px;
             font-size: 22px;
@@ -689,10 +682,10 @@
     }
 </style>
 
-<section class="video-section" id="showreel">
+<!-- Добавлен id="about", чтобы ссылка "О студии" в меню плавно вела сюда -->
+<section class="video-section" id="about">
     <h2 class="section-title">ВИДЕО <span>ЖИЗНЬ</span></h2>
     <div class="video-container">
-        <!-- Адаптивный плеер. Ссылка переведена в embed, настройки состыкованы верно, качество зафиксировано на 720p -->
         <iframe class="video-player" 
                 src="https://www.youtube.com/embed/_m35VWZy8as" 
                 title="VLOISL Showreel" 
@@ -701,18 +694,17 @@
         </iframe>
     </div>
 </section>
-<!-- КОНЕЦ ОБНОВЛЕННОГО ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
+<!-- КОНЕЦ ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
 
-
-<!-- НАЧАЛО ОБНОВЛЕННОГО ПОДВАЛА С ФОНОМ И ЗАТЕМНЕНИЕМ -->
+<!-- НАЧАЛО ОБНОВЛЕННОГО ПОДВАЛА -->
 <style>
-    /* Подвал с фоновым фото и глубоким затемнением */
     .custom-footer {
         position: relative;
+        background-color: var(--bg-dark);
         background-image: url('images/tild6362-3234-4630-a231-323666376438__20250402_112135.jpg');
         background-size: cover;
         background-position: center center;
-        background-attachment: fixed; /* Эффект параллакса, как на обложке */
+        background-attachment: fixed;
         padding: 60px 20px;
         font-family: Arial, sans-serif;
         box-sizing: border-box;
@@ -720,7 +712,6 @@
         overflow: hidden;
     }
     
-    /* Очень плотное темное наложение поверх фото в подвале для читаемости */
     .custom-footer::before {
         content: '';
         position: absolute;
@@ -732,7 +723,6 @@
         z-index: 1;
     }
     
-    /* Поднимаем контент подвала над фоновым фото */
     .footer-container {
         position: relative;
         z-index: 2;
@@ -778,6 +768,22 @@
         line-height: 1.6;
         max-width: 450px;
     }
+    .footer-links {
+        margin-top: 15px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .footer-links a {
+        color: var(--text-muted);
+        font-size: 12px;
+        text-decoration: none;
+        border-bottom: 1px dashed var(--text-muted);
+        transition: color 0.2s;
+    }
+    .footer-links a:hover {
+        color: var(--text-white);
+    }
     .footer-info {
         flex: 1;
         min-width: 280px;
@@ -807,6 +813,12 @@
         font-size: 12px;
         color: rgba(255, 255, 255, 0.7);
     }
+
+    @media screen and (max-width: 768px) {
+        .custom-footer {
+            background-attachment: scroll;
+        }
+    }
 </style>
 
 <footer class="custom-footer">
@@ -816,6 +828,10 @@
                 <div class="footer-logo">VLOISL</div>
                 <div class="footer-demo-tag">Демонстрационный образец</div>
                 <div class="footer-legal-text">Сайт является образцом студии САЙТЛАЙМ и не имеет целью ведение коммерческой деятельности.</div>
+                <div class="footer-links">
+                    <a href="privacy.html">Политика конфиденциальности</a>
+                    <a href="cookie.html">Политика cookie</a>
+                </div>
             </div>
             <div class="footer-info">
                 <strong>Образец студии //</strong>
@@ -829,36 +845,13 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <div>© VLOISL / САЙТЛАЙМ, 2022. Все права защищены.</div>
+            <div>© VLOISL / САЙТЛАЙМ, 2022–2026. Все права защищены.</div>
             <div>Образец автора</div>
         </div>
     </div>
 </footer>
 
 <script>
-    // Скрипт мобильного бургера
-    document.addEventListener('DOMContentLoaded', function() {
-        var burger = document.getElementById('burgerButton'), 
-            menu = document.getElementById('navMenu'), 
-            links = document.querySelectorAll('.nav-link');
-        if (burger && menu) {
-            function toggleMenu() { 
-                burger.classList.toggle('active'); 
-                menu.classList.toggle('active'); 
-                document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : ''; 
-            }
-            burger.addEventListener('click', toggleMenu);
-            links.forEach(l => l.addEventListener('click', () => { if(menu.classList.contains('active')) toggleMenu(); }));
-        }
-    });
-</script>
-</body>
-</html>
-<!-- КОНЕЦ ОБНОВЛЕННОГО ПОДВАЛА С ФОНОМ И ЗАТЕМНЕНИЕМ -->
-
-
-<script>
-    // Скрипт оживления мобильного бургера
     document.addEventListener('DOMContentLoaded', function() {
         var burger = document.getElementById('burgerButton');
         var menu = document.getElementById('navMenu');
@@ -868,16 +861,14 @@
             function toggleMenu() {
                 burger.classList.toggle('active');
                 menu.classList.toggle('active');
-                // Блокируем прокрутку страницы под открытым меню
                 document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
             }
 
             burger.addEventListener('click', toggleMenu);
 
-            // Закрываем меню при клике на любой пункт
             links.forEach(function(link) {
                 link.addEventListener('click', function() {
-                    if(menu.classList.contains('active')) {
+                    if (menu.classList.contains('active')) {
                         toggleMenu();
                     }
                 });
@@ -887,5 +878,6 @@
 </script>
 
 </body>
+</html>
 </html>
 <!-- КОНЕЦ ПОЛНОГО КОДА -->
