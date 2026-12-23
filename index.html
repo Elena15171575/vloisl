@@ -622,7 +622,7 @@
     }
 </script>
 <!-- КОНЕЦ ВТОРОЙ ЧАСТИ КОДА -->
-<!-- НАЧАЛО ОБНОВЛЕННОГО ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
+<!-- НАЧАЛО ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
 <style>
     .video-section {
         position: relative;
@@ -664,7 +664,6 @@
         margin-bottom: 0;
         text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);
         pointer-events: none;
-        width: 100%;
     }
 
     @media screen and (max-width: 768px) {
@@ -675,6 +674,9 @@
         .video-container {
             position: relative;
         }
+        .video-player {
+            aspect-ratio: 16 / 9;
+        }
         .video-section .section-title {
             top: 15px;
             font-size: 22px;
@@ -682,23 +684,19 @@
     }
 </style>
 
-<!-- Добавлен id="about", чтобы ссылка "О студии" в меню плавно вела сюда -->
-<section class="video-section" id="about">
+<section class="video-section" id="showreel">
     <h2 class="section-title">ВИДЕО <span>ЖИЗНЬ</span></h2>
     <div class="video-container">
-                               <iframe class="video-player" 
-                src="https://youtu.be/_m35VWZy8as?si=yRjcnIwcimGkTOSu" 
+        <iframe class="video-player" 
+                src="https://youtu.com/_m35VWZy8as?si=yRjcnIwcimGkTOSu" 
                 title="VLOISL Showreel" 
-                frameborder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
                 allowfullscreen>
         </iframe>
-
-
     </div>
 </section>
 <!-- КОНЕЦ ПОЛНОЭКРАННОГО ВИДЕОБЛОКА -->
+
 
 <!-- НАЧАЛО ОБНОВЛЕННОГО ПОДВАЛА -->
 <style>
