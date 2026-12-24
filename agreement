@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Договор-оферта — VLOISL / САЙТЛАЙМ</title>
+    
+    <!-- Заглушка под будущий фавикон -->
+    <link id="favicon" rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" type="image/x-icon" />
+
+    <style>
+        :root {
+            --main-blue: #45637e;
+            --bg-dark: #111111;
+            --bg-card: #1a1a1a;
+            --text-white: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Сквозная шапка сайта */
+        .custom-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(69, 99, 126, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 99999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-sizing: border-box;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+        .nav-logo {
+            color: var(--text-white);
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+        .nav-link {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        /* Мобильный бургер */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 100001;
+        }
+        .burger-bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-white);
+            transition: all 0.3s ease;
+        }
+
+        /* Секция юридического документа */
+        .legal-section {
+            padding: 130px 20px 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+        .legal-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--main-blue);
+            border-radius: 6px;
+            padding: 50px 45px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+        .legal-subtitle {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--main-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-family: monospace;
+        }
+        .legal-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 35px 0;
+            line-height: 1.3;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 25px;
+        }
+        .legal-block {
+            margin-bottom: 30px;
+        }
+        .legal-block h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 12px 0;
+        }
+        .legal-block p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+        .legal-requisites {
+            background-color: rgba(69, 99, 126, 0.15);
+            border-left: 3px solid var(--main-blue);
+            padding: 20px 25px;
+            border-radius: 0 4px 4px 0;
+            margin-top: 10px;
+        }
+        .legal-requisites p {
+            margin-bottom: 6px;
+            color: var(--text-white);
+        }
+        .legal-requisites p:last-child {
+            margin-bottom: 0;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: var(--main-blue);
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 14px 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .back-btn:hover {
+            background-color: #55799c;
+        }
+
+        /* Подвал */
+        .custom-footer {
+            position: relative;
+            background-image: url('images/tild6362-3234-4630-a231-323666376438__20250402_112135.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            padding: 60px 20px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            color: var(--text-white);
+            overflow: hidden;
+            border-top: 2px solid var(--main-blue);
+        }
+        .custom-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(17, 17, 17, 0.85), rgba(0, 0, 0, 0.95));
+            z-index: 1;
+        }
+        .footer-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 30px; }
+        .footer-brand { flex: 1; min-width: 280px; }
+        .footer-logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px; text-transform: uppercase; }
+        .footer-demo-tag { font-size: 11px; background-color: rgba(0, 0, 0, 0.4); border: 1px solid var(--text-white); padding: 4px 8px; display: inline-block; text-transform: uppercase; font-weight: 700; margin-bottom: 15px; letter-spacing: 1px; }
+        .footer-legal-text { font-size: 12px; color: rgba(255, 255, 255, 0.85); line-height: 1.6; max-width: 450px; }
+        .footer-info { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+        .footer-info strong { color: var(--text-white); text-transform: uppercase; letter-spacing: 1px; font-family: monospace; }
+        .footer-info a { color: var(--text-white); text-decoration: underline; font-weight: 700; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+
+        @media screen and (max-width: 768px) {
+            .legal-card { padding: 30px 20px; }
+            .legal-title { font-size: 24px; }
+            .burger-menu { display: flex; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--main-blue);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.4s ease;
+                z-index: 100000;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-link { font-size: 22px; }
+            .burger-menu.active .burger-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            .burger-menu.active .burger-bar:nth-child(2) { opacity: 0; }
+            .burger-menu.active .burger-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            .footer-top { flex-direction: column; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="custom-header">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">VLOISL</a>
+        <button class="burger-menu" id="burgerButton" aria-label="Открыть меню">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Главная</a></li>
+            <li><a href="index.html#services" class="nav-link">Услуги</a></li>
+            <li><a href="portfolio.html" class="nav-link">Портфолио</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="legal-section">
+    <div class="legal-card">
+        <div class="legal-subtitle">// Публичная оферта студии САЙТЛАЙМ</div>
+        <h1 class="legal-title">Договор-оферта на оказание услуг по веб-дизайну и разработке</h1>
+
+        <div class="legal-block">
+            <h2>1. Общие положения</h2>
+            <p>Настоящий документ является официальным предложением (публичной офертой) ИП Воробьевой Елены Борисовны, действующей под наименованием студия веб-дизайна «САЙТЛАЙМ» (город Мытищи), и содержит все существенные условия по оказанию услуг разработки веб-дизайна, созданию, проектированию и технической настройке интернет-сайтов.</p>
+        </div>
+
+        <div class="legal-block">
+            <h2>2. Предмет договора</h2>
+            <p>Исполнитель обязуется по заданию Заказчика оказать услуги по разработке уникального веб-дизайна, верстке, программированию или переносу готовых дизайн-макетов на хостинги, а Заказчик обязуется принять и своевременно оплатить данные услуги в соответствии с утвержденным тарифом или техническим заданием.</p>
+        </div>
+
+        <div class="legal-block">
+            <h2>3. Обработка данных и безопасность</h2>
+            <p>В рамках исполнения настоящего Договора, а также при отправке сведений через формы обратной связи на страницах данного сайта, Пользователь подтверждает свое полное согласие на автоматизированную обработку персональных данных (Имя, Телефон, e-mail) Исполнителем в соответствии с требованиями Федерального закона № 152-ФЗ «О персональных данных». Обработка включает сбор, систематизацию, хранение и использование данных исключительно для обратной связи по услугам веб-студии САЙТЛАЙМ.</p>
+        </div>
+
+        <div class="legal-block">
+            <h2>4. Права на интеллектуальную собственность</h2>
+            <p>Все разработанные графические элементы, макеты, структуры и программные коды являются интеллектуальной собственностью студии САЙТЛАЙМ до момента полной оплаты выполненных работ Заказчиком. Любое копирование, тиражирование или незаконное использование материалов данного демонстрационного портфолио студии VLOISL без согласия авторов запрещено.</p>
+        </div>
+
+        <div class="legal-block">
+            <h2>5. Реквизиты исполнителя</h2>
+            <div class="legal-requisites">
+                <p><strong>ИП Воробьева Елена Борисовна</strong></p>
+                <p>ОГРН: 324508100020542 | ИНН: 691505013783</p>
+                <p>Местонахождение: Российская Федерация, город Мытищи</p>
+                <p>Официальный e-mail для связи: <a href="mailto:saitlaim@mail.ru" style="color: #ffffff; text-decoration: underline;">saitlaim@mail.ru</a> | Телефон: <a href="tel:+79778005981" style="color: #ffffff; text-decoration: underline;">8 (977) 800-59-81</a></p>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-btn">← Вернуться на главную</a>
+    </div>
+</section>
+
+<footer class="custom-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">VLOISL</div>
+                <div class="footer-demo-tag">Демонстрационный образец</div>
+                <div class="footer-legal-text">Данный сайт разработан исключительно в качестве демонстрационного образца веб-разработки студии САЙТЛАЙМ и не имеет целью ведение коммерческой деятельности.</div>
+            </div>
+            <div class="footer-info">
+                <strong>Образец студии //</strong>
+                <div>Разработчик: <a href="https://saitlaim.ru" target="_blank">САЙТЛАЙМ (saitlaim.ru)</a></div>
+                <br>
+                <strong>Реквизиты владельца //</strong>
+                <div>ИП Воробьева Елена Борисовна</div>
+                <div>ОГРН: 324508100020542</div>
+                <div>ИНН: 691505013783</div>
+                <div>г. Мытищи</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© VLOISL / САЙТЛАЙМ, 2022. Все права защищены.</div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="privacy.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Политика конфиденциальности</a>
+                <a href="cookie.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Политика Cookie</a>
+                <a href="agreement.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const burger = document.getElementById('burgerButton');
+        const menu = document.getElementById('navMenu');
+        const links = document.querySelectorAll('.nav-link');
+
+        if (burger && menu) {
+            function toggleMenu() {
+                burger.classList.toggle('active');
+                menu.classList.toggle('active');
+                document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+            }
+            burger.addEventListener('click', toggleMenu);
+            links.forEach(l => l.addEventListener('click', () => {
+                if (menu.classList.contains('active')) toggleMenu();
+            }));
+        }
+    });
+</script>
+</body>
+</html>
