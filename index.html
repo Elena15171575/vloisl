@@ -928,6 +928,97 @@ if (prevBtn) {
         }
     });
 </script>
+<!-- УВЕДОМЛЕНИЕ О ФАЙЛАХ COOKIE -->
+<style>
+    .cookie-banner {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 850px;
+        background-color: rgba(26, 26, 26, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--main-blue);
+        border-radius: 6px;
+        padding: 18px 25px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        z-index: 999999;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+        font-family: Arial, sans-serif;
+    }
+    .cookie-banner.hidden {
+        display: none;
+    }
+    .cookie-text {
+        font-size: 13px;
+        color: #cccccc;
+        line-height: 1.5;
+    }
+    .cookie-text a {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+    .cookie-btn {
+        background-color: var(--main-blue);
+        color: #ffffff;
+        border: none;
+        padding: 12px 24px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.3s ease;
+    }
+    .cookie-btn:hover {
+        background-color: #55799c;
+    }
+    @media screen and (max-width: 768px) {
+        .cookie-banner {
+            flex-direction: column;
+            text-align: center;
+            bottom: 15px;
+            padding: 18px 20px;
+        }
+        .cookie-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-text">
+        Мы используем файлы cookie для корректной работы интерактивных элементов сайта. Продолжая пользоваться сайтом, вы соглашаетесь с нашей <a href="cookie.html">Политикой использования Cookie</a>.
+    </div>
+    <button class="cookie-btn" id="acceptCookieBtn">Принять</button>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cookieBanner = document.getElementById('cookieBanner');
+        const acceptBtn = document.getElementById('acceptCookieBtn');
+
+        // Проверяем, нажимал ли пользователь кнопку ранее
+        if (localStorage.getItem('vloisl_cookie_accepted') === 'true') {
+            cookieBanner.classList.add('hidden');
+        }
+
+        if (acceptBtn) {
+            acceptBtn.addEventListener('click', function() {
+                localStorage.setItem('vloisl_cookie_accepted', 'true');
+                cookieBanner.classList.add('hidden');
+            });
+        }
+    });
+</script>
 
 </body>
 </html>
