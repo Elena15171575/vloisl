@@ -96,7 +96,7 @@
             transition: all 0.3s ease;
         }
 
-        /* ПОЛНОЭКРАННАЯ ВИДЕО-ГАЛЕРЕЯ С ЭФФЕКТОМ РАСТЯЖКИ */
+        /* ПОЛНОЭКРАННАЯ ВИДЕО-ГАЛЕРЕЯ */
         .video-gallery-section {
             position: relative;
             width: 100vw;
@@ -135,7 +135,20 @@
             position: relative;
         }
 
-        /* Анимация сжатой рамки, которая растягивается на весь экран */
+        /* Покадровая анимация растяжки карточки во весь экран */
+        @keyframes expandCard {
+            0% {
+                opacity: 0;
+                transform: scale(0.75);
+                clip-path: inset(15% 20% 15% 20% round 20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                clip-path: inset(0% 0% 0% 0% round 0px);
+            }
+        }
+
         .video-slide {
             position: absolute;
             top: 0;
@@ -144,19 +157,14 @@
             height: 100%;
             opacity: 0;
             visibility: hidden;
-            transform: scale(0.8);
-            clip-path: inset(12% 16% 12% 16% round 16px);
-            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
-                        clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
-                        opacity 0.5s ease, 
-                        visibility 0.5s ease;
+            pointer-events: none;
         }
         .video-slide.active {
             opacity: 1;
             visibility: visible;
-            transform: scale(1);
-            clip-path: inset(0% 0% 0% 0% round 0px);
+            pointer-events: auto;
             z-index: 5;
+            animation: expandCard 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         /* Фото-заглушка (обложка ролика) */
@@ -320,6 +328,53 @@
             .burger-menu.active .burger-bar:nth-child(2) { opacity: 0; }
             .burger-menu.active .burger-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
         }
+
+        /* Подвал с фоновым фото и глубоким затемнением */
+        .custom-footer {
+            position: relative;
+            background-image: url('images/tild6362-3234-4630-a231-323666376438__20250402_112135.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            padding: 60px 20px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            color: var(--text-white);
+            overflow: hidden;
+        }
+        .custom-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(17, 17, 17, 0.85), rgba(0, 0, 0, 0.95));
+            z-index: 1;
+        }
+        .footer-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 30px; }
+        .footer-brand { flex: 1; min-width: 280px; }
+        .footer-logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px; text-transform: uppercase; }
+        .footer-demo-tag { font-size: 11px; background-color: rgba(0, 0, 0, 0.4); border: 1px solid var(--text-white); padding: 4px 8px; display: inline-block; text-transform: uppercase; font-weight: 700; margin-bottom: 15px; letter-spacing: 1px; }
+        .footer-legal-text { font-size: 12px; color: rgba(255, 255, 255, 0.85); line-height: 1.6; max-width: 450px; }
+        .footer-info { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+        .footer-info strong { color: var(--text-white); text-transform: uppercase; letter-spacing: 1px; font-family: monospace; }
+        .footer-info a { color: var(--text-white); text-decoration: underline; font-weight: 700; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+
+        @media screen and (max-width: 768px) {
+            .footer-top { flex-direction: column; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
     </style>
 </head>
 <body>
@@ -412,3 +467,101 @@
 
     <div class="gallery-counter" id="slideCounter">01 / 05</div>
 </section>
+
+<footer class="custom-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">VLOISL</div>
+                <div class="footer-demo-tag">Демонстрационный образец</div>
+                <div class="footer-legal-text">Данный сайт разработан исключительно в качестве демонстрационного образца веб-разработки студии САЙТЛАЙМ и не имеет целью ведение коммерческой деятельности.</div>
+            </div>
+            <div class="footer-info">
+                <strong>Образец студии //</strong>
+                <div>Разработчик: <a href="https://saitlaim.ru" target="_blank">САЙТЛАЙМ (saitlaim.ru)</a></div>
+                <br>
+                <strong>Реквизиты владельца //</strong>
+                <div>ИП Воробьева Елена Борисовна</div>
+                <div>ОГРН: 324508100020542</div>
+                <div>ИНН: 691505013783</div>
+                <div>г. Мытищи</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© VLOISL / САЙТЛАЙМ, 2022. Все права защищены.</div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="privacy.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Политика конфиденциальности</a>
+                <a href="cookie.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Политика Cookie</a>
+                <a href="agreement.html" style="color: rgba(255,255,255,0.85); text-decoration: underline;">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. Логика мобильного бургера
+        const burger = document.getElementById('burgerButton');
+        const menu = document.getElementById('navMenu');
+        const links = document.querySelectorAll('.nav-link');
+
+        if (burger && menu) {
+            function toggleMenu() {
+                burger.classList.toggle('active');
+                menu.classList.toggle('active');
+                document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+            }
+            burger.addEventListener('click', toggleMenu);
+            links.forEach(l => l.addEventListener('click', () => {
+                if (menu.classList.contains('active')) toggleMenu();
+            }));
+        }
+
+        // 2. Логика полноэкранной видео-галереи с эффектом растяжки
+        const slides = document.querySelectorAll('.video-slide');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const counter = document.getElementById('slideCounter');
+        let currentIndex = 0;
+
+        function updateGallery(newIndex) {
+            const currentIframeBox = slides[currentIndex].querySelector('.slide-iframe-container');
+            if (currentIframeBox) {
+                currentIframeBox.innerHTML = '';
+                currentIframeBox.classList.remove('playing');
+            }
+
+            slides[currentIndex].classList.remove('active');
+            currentIndex = (newIndex + slides.length) % slides.length;
+
+            // Перезапуск покадровой анимации растяжки
+            void slides[currentIndex].offsetWidth;
+            slides[currentIndex].classList.add('active');
+
+            if (counter) {
+                const num = (currentIndex + 1).toString().padStart(2, '0');
+                const total = slides.length.toString().padStart(2, '0');
+                counter.textContent = `${num} / ${total}`;
+            }
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => updateGallery(currentIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => updateGallery(currentIndex + 1));
+
+        // 3. Запуск YouTube-видео по клику на фото-заглушку
+        slides.forEach(slide => {
+            const poster = slide.querySelector('.slide-poster');
+            const iframeBox = slide.querySelector('.slide-iframe-container');
+            const videoId = slide.getAttribute('data-video-id');
+
+            if (poster && iframeBox && videoId) {
+                poster.addEventListener('click', () => {
+                    iframeBox.innerHTML = `<iframe src="https://youtube.com{videoId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+                    iframeBox.classList.add('playing');
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
