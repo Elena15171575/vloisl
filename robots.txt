@@ -1,17 +1,5 @@
-User-Agent: *
-Disallow: /page74570353.html
-Disallow: /dogovor-vloisl
-Disallow: /page74570357.html
-Disallow: /cookie-vloisl
-Disallow: /tilda/form*
-Disallow: /tilda/rec*
-Disallow: /tilda/click*
-Disallow: /tilda/scroll*
-Disallow: /tilda/popup*
-Disallow: /tilda/cart*
-Disallow: /tilda/product*
-Disallow: /tilda/event*
-Disallow:
+User-agent: *
+Allow: /
+Disallow: /404.html
 
-
-Sitemap: http://vloisl.tilda.ws/sitemap.xml
+Sitemap: https://elena15171575.github.io/vloisl/sitemap.xml
